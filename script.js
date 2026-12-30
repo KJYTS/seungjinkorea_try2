@@ -1,19 +1,5 @@
-const companyLink = document.querySelector('.site-header nav a[href="main.html"]');
-const contactLink = document.querySelector('.site-header nav a[href="#contact"]');
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.getElementById("primary-nav");
-
-function updateCurrentLink() {
-  if (!companyLink || !contactLink) return;
-
-  if (window.location.hash === "#contact") {
-    companyLink.removeAttribute("aria-current");
-    contactLink.setAttribute("aria-current", "location");
-  } else {
-    companyLink.setAttribute("aria-current", "page");
-    contactLink.removeAttribute("aria-current");
-  }
-}
 
 function setMenuOpen(isOpen) {
   if (!menuToggle || !primaryNav) return;
@@ -51,6 +37,3 @@ if (menuToggle && primaryNav) {
     if (window.matchMedia("(min-width: 701px)").matches) closeMenu();
   });
 }
-
-window.addEventListener("hashchange", updateCurrentLink);
-updateCurrentLink();
